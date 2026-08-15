@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Attendance Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .container {
+            width: 90%;
+            margin: 25px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #1769ff;
+            color: white;
+            padding: 22px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .number {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            margin-right: 8px;
+            background: #1769ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #0d55d9;
+        }
+
+        .logout {
+            background: #dc3545;
+        }
+
+        .logout:hover {
+            background: #b02a37;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Smart Attendance Dashboard</h1>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="number">
+                {{ total_students }}
+            </div>
+            <div>Total Students</div>
+        </div>
+
+        <div class="card">
+            <div class="number">
+                {{ present_today }}
+            </div>
+            <div>Present Today</div>
+        </div>
+
+        <div class="card">
+            <div class="number">
+                {{ absent_today }}
+            </div>
+            <div>Absent Today</div>
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        <h2>Welcome Admin</h2>
+
+        <p>Face Recognition Attendance System</p>
+
+        <div class="buttons">
+
+            <a
+                class="btn"
+                href="{{ url_for('camera') }}"
+            >
+                📷 Start Face Recognition
+            </a>
+
+            <a
+                class="btn"
+                href="{{ url_for('attendance') }}"
+            >
+                📋 View Attendance
+            </a>
+
+            <a
+                class="btn logout"
+                href="{{ url_for('logout') }}"
+            >
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

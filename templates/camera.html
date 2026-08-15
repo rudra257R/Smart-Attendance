@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition Camera</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+        }
+
+        .container {
+            width: 700px;
+            max-width: 90%;
+            margin: 25px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            background: #1769ff;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        img {
+            width: 640px;
+            max-width: 100%;
+            border: 3px solid #1769ff;
+            border-radius: 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 18px;
+            background: #1769ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Face Recognition Camera</h1>
+
+    <p>
+        Look at the camera.
+        Your face will be recognized automatically.
+    </p>
+
+    <img
+        src="{{ url_for('video_feed') }}"
+        alt="Camera Feed"
+    >
+
+    <br>
+
+    <a
+        class="btn"
+        href="{{ url_for('attendance') }}"
+    >
+        View Attendance
+    </a>
+
+    <a
+        class="btn"
+        href="{{ url_for('dashboard') }}"
+    >
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
